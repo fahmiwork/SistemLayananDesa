@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Surat Pengantar SKBB</title>
+    <style>
+        body {
+            font-family: "Times New Roman", Times, serif;
+            font-size: 12pt;
+            line-height: 1.5;
+            color: #000;
+            margin: 0.5cm 1cm 1cm 1cm;
+        }
+        
+        /* Kop Surat Styles */
+        .header-table {
+            width: 100%;
+            border-collapse: collapse;
+            border-bottom: 3px double #000;
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+        }
+        .logo-cell {
+            width: 15%;
+            vertical-align: middle;
+            text-align: center;
+        }
+        .logo-img {
+            width: 70px;
+            height: auto;
+        }
+        .text-cell {
+            width: 85%;
+            text-align: center;
+            vertical-align: middle;
+        }
+        .header-title-1 {
+            font-size: 14pt;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 2px;
+        }
+        .header-title-2 {
+            font-size: 16pt;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 2px;
+        }
+        .header-title-3 {
+            font-size: 12pt;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+        .header-subtitle {
+            font-size: 10pt;
+            font-style: italic;
+            color: #333;
+        }
+
+        /* Isi Dokumen */
+        .document-title-container {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        .document-title {
+            font-size: 13pt;
+            font-weight: bold;
+            text-transform: uppercase;
+            text-decoration: underline;
+            margin-bottom: 2px;
+        }
+        .document-number {
+            font-size: 11pt;
+        }
+        
+        .paragraph {
+            text-align: justify;
+            text-indent: 45px;
+            margin-bottom: 15px;
+        }
+
+        /* Tabel Data Biodata */
+        .biodata-table {
+            width: 90%;
+            margin: 15px auto 25px auto;
+            border-collapse: collapse;
+        }
+        .biodata-table td {
+            padding: 4px 8px;
+            vertical-align: top;
+        }
+
+        /* Tanda Tangan (Signature) */
+        .signature-container {
+            width: 100%;
+            margin-top: 40px;
+        }
+        .signature-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .signature-cell {
+            width: 40px;
+        }
+        .signature-box {
+            text-align: center;
+            vertical-align: top;
+        }
+    </style>
+</head>
+<body>
+
+    <table class="header-table">
+        <tr>
+            <td class="logo-cell">
+                @php
+                    // Proteksi otomatis jika file lokal tidak ditemukan biar tidak memicu crash 500
+                    $localLogoPath = public_path('assets/image/logo_desa.png');
+                    if (file_exists($localLogoPath)) {
+                        $logoData = base64_encode(file_get_contents($localLogoPath));
+                        $src = 'data:image/png;base64,' . $logoData;
+                    } else {
+                        // Jalur cadangan jika file logo desa belum dipindahkan ke direktori
+                        $src = 'https://upload.wikimedia.org/wikipedia/commons/8/8a/Coat_of_arms_of_Indonesia.svg';
+                    }
+                @endphp
+                <img src="{{ $src }}" class="logo-img" alt="Logo">
+            </td>
+            <td class="text-cell">
+                <div class="header-title-1">Pemerintah Kabupaten Aceh Besar</div>
+                <div class="header-title-2">Kecamatan Ingin Jaya</div>
+                <div class="header-title-3">Gampong Lamdaya</div>
+                <div class="header-subtitle">Alamat: Jl. Lubuk - Seuneulop Kode Pos: 23371</div>
+            </td>
+        </tr>
+    </table>
+
+    <div class="document-title-container">
+        <div class="document-title">Surat Pengantar Kelakuan Baik</div>
+        <div class="document-number">Nomor: 145 / {{ $biodata->registration_code ?? 'REG-2026' }} / {{ date('Y') }}</div>
+    </div>
+
+    <div class="paragraph">
+        Keuchik Gampong Lamdaya Kecamatan Ingin Jaya Kabupaten Aceh Besar, dengan ini menerangkan bahwa yang namanya tersebut di bawah ini adalah benar warga Gampong Lamdaya yang memiliki perilaku baik dalam kehidupan bermasyarakat:
+    </div>
+
+    <table class="biodata-table">
+        <tr>
+            <td width="30%">Nama Lengkap</td>
+            <td width="3%">:</td>
+            <td><strong>{{ ucwords(strtolower($biodata->name ?? 'Kayana')) }}</strong></td>
+        </tr>
+        <tr>
+            <td>NIK KTP</td>
+            <td>:</td>
+            <td><code style="font-family: monospace; font-size: 11pt;">{{ $biodata->nik ?? '-' }}</code></td>
+        </tr>
+        <tr>
+            <td>Tempat / Tgl. Lahir</td>
+            <td>:</td>
+            <td>{{ ucfirst(strtolower($biodata->pob ?? 'Batang')) }}, {{ isset($biodata->dob) ? \Carbon\Carbon::parse($biodata->dob)->translatedFormat('d F Y') : '-' }}</td>
+        </tr>
+        <tr>
+            <td>Jenis Kelamin</td>
+            <td>:</td>
+            <td>{{ ($biodata->gender ?? 'L') == 'L' ? 'Laki-laki' : 'Perempuan' }}</td>
+        </tr>
+        <tr>
+            <td>Agama</td>
+            <td>:</td>
+            <td>{{ ucfirst(strtolower($biodata->religion ?? 'Islam')) }}</td>
+        </tr>
+        <tr>
+            <td>Pekerjaan</td>
+            <td>:</td>
+            <td>{{ ucwords(strtolower($biodata->occupation ?? 'Pelajar / Mahasiswa')) }}</td>
+        </tr>
+        <tr>
+            <td>Alamat Tinggal</td>
+            <td>:</td>
+            <td>{{ ucwords(strtolower($biodata->address ?? 'Gampong Lamdaya')) }}</td>
+        </tr>
+    </table>
+
+    <div class="paragraph">
+        Demikian Surat Keterangan Pengantar ini diberikan kepada yang bersangkutan untuk dapat dipergunakan sebagaimana mestinya dan agar pihak yang berwenang dapat memberikan bantuan fasilitas seperlunya.
+    </div>
+
+    <div class="signature-container">
+        <table class="signature-table">
+            <tr>
+                <td width="60%"></td>
+                <td class="signature-box">
+                    <div>Lamdaya, {{ \Carbon\Carbon::now()->translatedFormat('d F Y') }}</div>
+                    <div style="font-weight: bold; margin-bottom: 65px; margin-top: 5px; text-transform: uppercase;">Keuchik Gampong Lamdaya</div>
+                    <div style="text-decoration: underline; font-weight: bold;">( KHAIRUL RIZAL )</div>
+                    <div style="font-size: 10pt; color: #333;">NIP. Pendaftar Resmi Gampong</div>
+                </td>
+            </tr>
+        </table>
+    </div>
+
+</body>
+</html>
